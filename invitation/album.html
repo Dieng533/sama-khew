@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Album Mariage - SAMA KHÉWE</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/responsive.css">
+    
+    <style>
+        .album-cover {
+            height: 300px;
+            background: linear-gradient(135deg, #102A43, #174A75);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            position: relative;
+        }
+        
+        .album-cover-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .album-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .album-subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .thank-you-message {
+            background: linear-gradient(135deg, #15966A, #127a58);
+            color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+        
+        .photo-item {
+            aspect-ratio: 1;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        .photo-item:hover {
+            transform: scale(1.05);
+        }
+        
+        .photo-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .lightbox.active {
+            display: flex;
+        }
+        
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+        }
+        
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+        
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+        
+        .lightbox-prev {
+            left: 20px;
+        }
+        
+        .lightbox-next {
+            right: 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Album Cover -->
+    <section class="album-cover">
+        <div class="album-cover-content">
+            <i class="bi bi-heart-fill display-1 mb-3" style="color: #D6A84B;"></i>
+            <h1 class="album-title">Notre Album de Mariage</h1>
+            <p class="album-subtitle">Amadou & Fatou • 15 Juin 2025</p>
+        </div>
+    </section>
+    
+    <section class="py-5">
+        <div class="container">
+            <!-- Thank You Message -->
+            <div class="thank-you-message">
+                <i class="bi bi-heart-fill display-4 mb-3"></i>
+                <h3>Merci d'avoir partagé notre jour</h3>
+                <p class="mb-0">Ces photos immortalisent les plus beaux moments de notre célébration. Un grand merci à tous nos proches pour leur présence et leur amour.</p>
+            </div>
+            
+            <!-- Photo Gallery -->
+            <div class="photo-grid" id="photoGallery">
+                <!-- Photos will be loaded here -->
+            </div>
+            
+            <!-- Share Section -->
+            <div class="text-center mt-5">
+                <h4 class="mb-3">Partager cet album</h4>
+                <div class="d-flex justify-content-center gap-2">
+                    <a href="https://wa.me/?text=Album" target="_blank" class="btn btn-success">
+                        <i class="bi bi-whatsapp"></i> WhatsApp
+                    </a>
+                    <button class="btn btn-outline" onclick="copyLink()">
+                        <i class="bi bi-link-45deg"></i> Copier le lien
+                    </button>
+                    <button class="btn btn-outline" onclick="downloadAlbum()">
+                        <i class="bi bi-download"></i> Télécharger
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="footer py-4">
+        <div class="container text-center">
+            <p class="mb-2">
+                <strong style="color: #D6A84B;">SAMA KHÉWE</strong> - Mon événement, mes invités, mes souvenirs
+            </p>
+            <p class="small text-muted mb-0">Porté par GO'UP</p>
+        </div>
+    </footer>
+    
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" onclick="closeLightbox()">
+            <i class="bi bi-x"></i>
+        </button>
+        <button class="lightbox-nav lightbox-prev" onclick="prevPhoto()">
+            <i class="bi bi-chevron-left"></i>
+        </button>
+        <img id="lightboxImage" src="" alt="">
+        <button class="lightbox-nav lightbox-next" onclick="nextPhoto()">
+            <i class="bi bi-chevron-right"></i>
+        </button>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container"></div>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="../assets/js/app.js"></script>
+    
+    <script>
+        // Demo photos
+        const photos = [];
+        for (let i = 1; i <= 30; i++) {
+            photos.push(`https://via.placeholder.com/400x400/174A75/FFFFFF?text=Photo+${i}`);
+        }
+        
+        let currentPhotoIndex = 0;
+        
+        // Load photos
+        const gallery = document.getElementById('photoGallery');
+        photos.forEach((photo, index) => {
+            const photoItem = document.createElement('div');
+            photoItem.className = 'photo-item';
+            photoItem.innerHTML = `<img src="${photo}" alt="Photo ${index + 1}">`;
+            photoItem.onclick = () => openLightbox(index);
+            gallery.appendChild(photoItem);
+        });
+        
+        // Lightbox functions
+        function openLightbox(index) {
+            currentPhotoIndex = index;
+            document.getElementById('lightboxImage').src = photos[index];
+            document.getElementById('lightbox').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+        
+        function nextPhoto() {
+            currentPhotoIndex = (currentPhotoIndex + 1) % photos.length;
+            document.getElementById('lightboxImage').src = photos[currentPhotoIndex];
+        }
+        
+        function prevPhoto() {
+            currentPhotoIndex = (currentPhotoIndex - 1 + photos.length) % photos.length;
+            document.getElementById('lightboxImage').src = photos[currentPhotoIndex];
+        }
+        
+        // Keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            if (!document.getElementById('lightbox').classList.contains('active')) return;
+            
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowRight') nextPhoto();
+            if (e.key === 'ArrowLeft') prevPhoto();
+        });
+        
+        // Copy link
+        function copyLink() {
+            copyToClipboard(window.location.href);
+        }
+        
+        // Download album
+        function downloadAlbum() {
+            showToast('Téléchargement de l\'album en cours...', 'info');
+            setTimeout(() => {
+                showToast('Album téléchargé avec succès', 'success');
+            }, 2000);
+        }
+    </script>
+</body>
+</html>

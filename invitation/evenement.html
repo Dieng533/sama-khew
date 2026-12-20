@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mariage de Amadou & Fatou - SAMA KHÉWE</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/responsive.css">
+    
+    <style>
+        .event-cover {
+            height: 400px;
+            background: linear-gradient(135deg, #102A43, #174A75);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .event-cover::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="rgba(255,255,255,0.05)"/></svg>') center/cover;
+        }
+        
+        .event-cover-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .event-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .event-subtitle {
+            font-size: 1.25rem;
+            opacity: 0.9;
+        }
+        
+        .countdown-section {
+            background: linear-gradient(135deg, #15966A, #127a58);
+            color: white;
+            padding: 3rem 0;
+        }
+        
+        .info-card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .info-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #174A75, #102A43);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .rsvp-form {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .program-item {
+            padding: 1rem 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .program-item:last-child {
+            border-bottom: none;
+        }
+        
+        .program-time {
+            font-weight: 600;
+            color: #174A75;
+            min-width: 100px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Event Cover -->
+    <section class="event-cover">
+        <div class="event-cover-content">
+            <i class="bi bi-heart-fill display-1 mb-3" style="color: #D6A84B;"></i>
+            <h1 class="event-title">Mariage de Amadou & Fatou</h1>
+            <p class="event-subtitle">15 Juin 2025 • Dakar, Sénégal</p>
+        </div>
+    </section>
+    
+    <!-- Countdown -->
+    <section class="countdown-section">
+        <div class="container">
+            <h3 class="text-center mb-4">Compte à rebours</h3>
+            <div id="countdownTimer">
+                <div class="countdown">
+                    <div class="countdown-item">
+                        <div class="countdown-value">00</div>
+                        <div class="countdown-label">Jours</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-value">00</div>
+                        <div class="countdown-label">Heures</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-value">00</div>
+                        <div class="countdown-label">Minutes</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-value">00</div>
+                        <div class="countdown-label">Secondes</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Event Details -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8">
+                    <!-- Description -->
+                    <div class="info-card">
+                        <h4 class="mb-3">À propos de l'événement</h4>
+                        <p class="text-muted">
+                            Nous avons le plaisir de vous inviter à célébrer notre union. Ce jour spécial sera marqué par des moments inoubliables partagés avec nos familles et amis.
+                        </p>
+                        <p class="text-muted mb-0">
+                            Votre présence nous ferait grandement plaisir. Rejoignez-nous pour célébrer cet amour et créer ensemble des souvenirs précieux.
+                        </p>
+                    </div>
+                    
+                    <!-- Program -->
+                    <div class="info-card">
+                        <h4 class="mb-3">Programme</h4>
+                        <div class="program-item">
+                            <div class="d-flex">
+                                <span class="program-time">14:00</span>
+                                <span>Cérémonie civile</span>
+                            </div>
+                        </div>
+                        <div class="program-item">
+                            <div class="d-flex">
+                                <span class="program-time">15:00</span>
+                                <span>Cocktail de bienvenue</span>
+                            </div>
+                        </div>
+                        <div class="program-item">
+                            <div class="d-flex">
+                                <span class="program-time">17:00</span>
+                                <span>Dîner</span>
+                            </div>
+                        </div>
+                        <div class="program-item">
+                            <div class="d-flex">
+                                <span class="program-time">20:00</span>
+                                <span>Fête et danses</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Location -->
+                    <div class="info-card">
+                        <h4 class="mb-3">Lieu</h4>
+                        <div class="d-flex align-items-start">
+                            <div class="info-icon me-3" style="width: 50px; height: 50px; font-size: 1.25rem;">
+                                <i class="bi bi-geo-alt"></i>
+                            </div>
+                            <div>
+                                <h5 class="fw-bold">Salle des Fêtes</h5>
+                                <p class="text-muted mb-1">Avenue Cheikh Anta Diop</p>
+                                <p class="text-muted mb-2">Dakar, Sénégal</p>
+                                <a href="https://maps.google.com" target="_blank" class="btn btn-outline btn-sm">
+                                    <i class="bi bi-map"></i> Voir sur la carte
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <!-- RSVP Form -->
+                    <div class="rsvp-form sticky-top" style="top: 2rem;">
+                        <h4 class="mb-4 text-center">Confirmer votre présence</h4>
+                        <form id="rsvpForm">
+                            <div class="mb-3">
+                                <label class="form-label">Prénom *</label>
+                                <input type="text" class="form-control" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Nom *</label>
+                                <input type="text" class="form-control" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Téléphone *</label>
+                                <input type="tel" class="form-control" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Nombre d'accompagnants</label>
+                                <select class="form-select">
+                                    <option value="0">0</option>
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                    <option value="3">3</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="willAttend">
+                                    <label class="form-check-label" for="willAttend">
+                                        Je serai présent
+                                    </label>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100 btn-lg">
+                                <i class="bi bi-check-circle"></i> Confirmer
+                            </button>
+                        </form>
+                        
+                        <hr class="my-4">
+                        
+                        <!-- Share -->
+                        <div class="text-center">
+                            <p class="small text-muted mb-2">Partager l'événement</p>
+                            <a href="https://wa.me/?text=Invitation" target="_blank" class="btn btn-success w-100 mb-2">
+                                <i class="bi bi-whatsapp"></i> WhatsApp
+                            </a>
+                            <button class="btn btn-outline w-100" onclick="copyLink()">
+                                <i class="bi bi-link-45deg"></i> Copier le lien
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="footer py-4">
+        <div class="container text-center">
+            <p class="mb-2">
+                <strong style="color: #D6A84B;">SAMA KHÉWE</strong> - Mon événement, mes invités, mes souvenirs
+            </p>
+            <p class="small text-muted mb-0">Porté par GO'UP</p>
+        </div>
+    </footer>
+
+    <!-- Toast Container -->
+    <div class="toast-container"></div>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="../assets/js/app.js"></script>
+    
+    <script>
+        // Start countdown to event date
+        const eventDate = new Date('2025-06-15T14:00:00');
+        startCountdown(eventDate, 'countdownTimer');
+        
+        // RSVP form submission
+        document.getElementById('rsvpForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            showToast('Votre réponse a été enregistrée', 'success');
+            this.reset();
+        });
+        
+        // Copy link function
+        function copyLink() {
+            copyToClipboard(window.location.href);
+        }
+    </script>
+</body>
+</html>

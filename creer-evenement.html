@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Créer un événement - SAMA KHÉWE</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="dashboard-sidebar">
+            <div class="sidebar-header">
+                <a href="evenements.html" class="sidebar-brand">
+                    SAMA <span>KHÉWE</span>
+                </a>
+            </div>
+            
+            <ul class="sidebar-nav">
+                <li class="sidebar-nav-item">
+                    <a href="evenements.html" class="sidebar-nav-link">
+                        <i class="bi bi-grid"></i>
+                        Vue d'ensemble
+                    </a>
+                </li>
+                <li class="sidebar-nav-item">
+                    <a href="evenements.html" class="sidebar-nav-link">
+                        <i class="bi bi-calendar-event"></i>
+                        Mes événements
+                    </a>
+                </li>
+                <li class="sidebar-nav-item">
+                    <a href="creer-evenement.html" class="sidebar-nav-link active">
+                        <i class="bi bi-plus-circle"></i>
+                        Créer un événement
+                    </a>
+                </li>
+                <li class="sidebar-nav-section">Gestion</li>
+                <li class="sidebar-nav-item">
+                    <a href="invitations.html" class="sidebar-nav-link">
+                        <i class="bi bi-envelope"></i>
+                        Invitations
+                    </a>
+                </li>
+                <li class="sidebar-nav-item">
+                    <a href="reservations.html" class="sidebar-nav-link">
+                        <i class="bi bi-people"></i>
+                        Réservations
+                    </a>
+                </li>
+                <li class="sidebar-nav-item">
+                    <a href="photographes.html" class="sidebar-nav-link">
+                        <i class="bi bi-camera"></i>
+                        Photographes
+                    </a>
+                </li>
+                <li class="sidebar-nav-item">
+                    <a href="galerie.html" class="sidebar-nav-link">
+                        <i class="bi bi-images"></i>
+                        Galerie
+                    </a>
+                </li>
+                <li class="sidebar-nav-item">
+                    <a href="albums.html" class="sidebar-nav-link">
+                        <i class="bi bi-book"></i>
+                        Albums
+                    </a>
+                </li>
+                <li class="sidebar-nav-section">Compte</li>
+                <li class="sidebar-nav-item">
+                    <a href="#" onclick="logout()" class="sidebar-nav-link">
+                        <i class="bi bi-box-arrow-right"></i>
+                        Déconnexion
+                    </a>
+                </li>
+            </ul>
+            
+            <div class="sidebar-footer">
+                <div class="d-flex align-items-center">
+                    <div class="user-avatar me-3">AD</div>
+                    <div>
+                        <div class="user-name fw-bold text-white">Amadou Diop</div>
+                        <small class="text-white-50">Organisateur</small>
+                    </div>
+                </div>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <!-- Header -->
+            <header class="dashboard-header">
+                <div class="d-flex align-items-center">
+                    <button class="mobile-toggle me-3 d-lg-none">
+                        <i class="bi bi-list"></i>
+                    </button>
+                    <h1 class="dashboard-header-title">Créer un événement</h1>
+                </div>
+                
+                <div class="dashboard-header-actions">
+                    <a href="evenements.html" class="btn btn-outline">
+                        <i class="bi bi-x-lg"></i> Annuler
+                    </a>
+                </div>
+            </header>
+            
+            <!-- Content -->
+            <div class="p-4">
+                <!-- Progress Steps -->
+                <div class="step-progress mb-5">
+                    <div class="step-item active">
+                        <div class="step-number">1</div>
+                        <div class="step-label">Infos générales</div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">2</div>
+                        <div class="step-label">Date et lieu</div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">3</div>
+                        <div class="step-label">Personnalisation</div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">4</div>
+                        <div class="step-label">Paramètres</div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">5</div>
+                        <div class="step-label">Récapitulatif</div>
+                    </div>
+                </div>
+                
+                <!-- Progress Bar -->
+                <div class="progress mb-4" style="height: 8px;">
+                    <div class="progress-bar" id="formProgress" style="width: 20%;"></div>
+                </div>
+                
+                <!-- Form -->
+                <form id="createEventForm">
+                    <!-- Step 1: General Information -->
+                    <div id="step1" class="step-content">
+                        <div class="card mb-4">
+                            <div class="card-header">
+                                <h5 class="mb-0"><i class="bi bi-info-circle me-2"></i>Informations générales</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="eventName" class="form-label">Nom de l'événement *</label>
+                                        <input type="text" class="form-control" id="eventName" placeholder="Ex: Mariage de Amadou & Fatou" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="eventType" class="form-label">Type d'événement *</label>
+                                        <select class="form-select" id="eventType" required>
+                                            <option value="">Sélectionner...</option>
+                                            <option value="mariage">Mariage</option>
+                                            <option value="anniversaire">Anniversaire</option>
+                                            <option value="bapteme">Baptême</option>
+                                            <option value="conference">Conférence</option>
+                                            <option value="seminaire">Séminaire</option>
+                                            <option value="soiree">Soirée</option>
+                                            <option value="autre">Autre</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="organizerName" class="form-label">Nom de l'organisateur *</label>
+                                    <input type="text" class="form-control" id="organizerName" placeholder="Votre nom ou celui de l'organisateur" required>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="eventDescription" class="form-label">Description</label>
+                                    <textarea class="form-control" id="eventDescription" rows="4" placeholder="Décrivez votre événement..."></textarea>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex justify-content-end">
+                            <button type="button" class="btn btn-primary btn-next-step">
+                                Suivant <i class="bi bi-arrow-right ms-2"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 2: Date and Location -->
+                    <div id="step2" class="step-content d-none">
+                        <div class="card mb-4">
+                            <div class="card-header">
+                                <h5 class="mb-0"><i class="bi bi-calendar3 me-2"></i>Date et lieu</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="eventDate" class="form-label">Date *</label>
+                                        <input type="date" class="form-control" id="eventDate" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="eventTime" class="form-label">Heure *</label>
+                                        <input type="time" class="form-control" id="eventTime" required>
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="eventLocation" class="form-label">Adresse *</label>
+                                    <input type="text" class="form-control" id="eventLocation" placeholder="Ex: Salle des Fêtes, Avenue Cheikh Anta Diop" required>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="eventCity" class="form-label">Ville *</label>
+                                    <input type="text" class="form-control" id="eventCity" placeholder="Ex: Dakar" required>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="locationDescription" class="form-label">Description du lieu</label>
+                                    <textarea class="form-control" id="locationDescription" rows="3" placeholder="Précisions sur le lieu (accès, parking, etc.)..."></textarea>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex justify-content-between">
+                            <button type="button" class="btn btn-outline btn-prev-step">
+                                <i class="bi bi-arrow-left me-2"></i> Précédent
+                            </button>
+                            <button type="button" class="btn btn-primary btn-next-step">
+                                Suivant <i class="bi bi-arrow-right ms-2"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 3: Personalization -->
+                    <div id="step3" class="step-content d-none">
+                        <div class="card mb-4">
+                            <div class="card-header">
+                                <h5 class="mb-0"><i class="bi bi-palette me-2"></i>Personnalisation</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="mb-4">
+                                    <label class="form-label">Image de couverture</label>
+                                    <div id="coverImageDropZone" class="file-upload">
+                                        <div class="file-upload-icon">
+                                            <i class="bi bi-cloud-upload"></i>
+                                        </div>
+                                        <p class="file-upload-text">Glissez-déposez une image ou cliquez pour sélectionner</p>
+                                        <small class="text-muted">JPG, PNG (max 5 Mo)</small>
+                                        <input type="file" id="coverImageInput" accept="image/*" class="d-none">
+                                    </div>
+                                    <img id="coverImagePreview" class="img-fluid mt-3 rounded d-none" style="max-height: 300px;">
+                                </div>
+                                
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="eventTheme" class="form-label">Thème</label>
+                                        <select class="form-select" id="eventTheme">
+                                            <option value="default">Par défaut</option>
+                                            <option value="elegant">Élégant</option>
+                                            <option value="modern">Moderne</option>
+                                            <option value="festive">Festif</option>
+                                            <option value="minimal">Minimaliste</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="primaryColor" class="form-label">Couleur principale</label>
+                                        <input type="color" class="form-control form-control-color" id="primaryColor" value="#174A75">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex justify-content-between">
+                            <button type="button" class="btn btn-outline btn-prev-step">
+                                <i class="bi bi-arrow-left me-2"></i> Précédent
+                            </button>
+                            <button type="button" class="btn btn-primary btn-next-step">
+                                Suivant <i class="bi bi-arrow-right ms-2"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 4: Settings -->
+                    <div id="step4" class="step-content d-none">
+                        <div class="card mb-4">
+                            <div class="card-header">
+                                <h5 class="mb-0"><i class="bi bi-gear me-2"></i>Paramètres</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="maxGuests" class="form-label">Nombre maximal d'invités</label>
+                                        <input type="number" class="form-control" id="maxGuests" value="200" min="1">
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="eventVisibility" class="form-label">Visibilité de la page</label>
+                                        <select class="form-select" id="eventVisibility">
+                                            <option value="public">Publique</option>
+                                            <option value="private">Privée (sur invitation uniquement)</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input" type="checkbox" id="requireConfirmation" checked>
+                                        <label class="form-check-label" for="requireConfirmation">
+                                            Activer les confirmations de présence
+                                        </label>
+                                    </div>
+                                    <small class="text-muted">Les invités pourront confirmer leur présence via la page publique</small>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input" type="checkbox" id="allowPlusOnes" checked>
+                                        <label class="form-check-label" for="allowPlusOnes">
+                                            Autoriser les accompagnants
+                                        </label>
+                                    </div>
+                                    <small class="text-muted">Les invités peuvent indiquer s'ils viendront avec des accompagnants</small>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex justify-content-between">
+                            <button type="button" class="btn btn-outline btn-prev-step">
+                                <i class="bi bi-arrow-left me-2"></i> Précédent
+                            </button>
+                            <button type="button" class="btn btn-primary btn-next-step">
+                                Suivant <i class="bi bi-arrow-right ms-2"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 5: Summary and Payment -->
+                    <div id="step5" class="step-content d-none">
+                        <div class="card mb-4">
+                            <div class="card-header">
+                                <h5 class="mb-0"><i class="bi bi-clipboard-check me-2"></i>Récapitulatif</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <h6 class="fw-bold mb-3">Informations</h6>
+                                        <table class="table table-borderless">
+                                            <tr>
+                                                <td class="text-muted">Nom :</td>
+                                                <td id="summaryName">-</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="text-muted">Type :</td>
+                                                <td id="summaryType">-</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="text-muted">Date :</td>
+                                                <td id="summaryDate">-</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="text-muted">Heure :</td>
+                                                <td id="summaryTime">-</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="text-muted">Lieu :</td>
+                                                <td id="summaryLocation">-</td>
+                                            </tr>
+                                        </table>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h6 class="fw-bold mb-3">Services inclus</h6>
+                                        <ul class="list-unstyled">
+                                            <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Création de la page</li>
+                                            <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Invitation numérique</li>
+                                            <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Lien unique</li>
+                                            <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>QR code</li>
+                                            <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Compte à rebours</li>
+                                            <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Confirmation de présence</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                
+                                <hr>
+                                
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h5 class="mb-0">Prix</h5>
+                                        <small class="text-muted">Offre Espace événementiel</small>
+                                    </div>
+                                    <div class="text-end">
+                                        <h3 class="mb-0 fw-bold text-primary">10 000 FCFA</h3>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex justify-content-between">
+                            <button type="button" class="btn btn-outline btn-prev-step">
+                                <i class="bi bi-arrow-left me-2"></i> Précédent
+                            </button>
+                            <button type="submit" class="btn btn-success btn-lg">
+                                <i class="bi bi-credit-card me-2"></i> Procéder au paiement
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <!-- Sidebar Overlay for Mobile -->
+    <div class="sidebar-overlay d-none"></div>
+
+    <!-- Toast Container -->
+    <div class="toast-container"></div>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="assets/js/dataService.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/evenement.js"></script>
+    
+    <script>
+        // Update summary on step 5
+        document.querySelector('.btn-next-step').addEventListener('click', function() {
+            if (currentStep === 4) {
+                document.getElementById('summaryName').textContent = document.getElementById('eventName').value || '-';
+                document.getElementById('summaryType').textContent = document.getElementById('eventType').value || '-';
+                document.getElementById('summaryDate').textContent = document.getElementById('eventDate').value || '-';
+                document.getElementById('summaryTime').textContent = document.getElementById('eventTime').value || '-';
+                document.getElementById('summaryLocation').textContent = document.getElementById('eventLocation').value || '-';
+            }
+        });
+    </script>
+</body>
+</html>
