@@ -3,8 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="SAMA KHÉWE - Votre événement mérite son propre espace. Créez votre invitation numérique, gérez vos invités et rassemblez vos plus beaux souvenirs.">
-    <title>SAMA KHÉWE - Mon événement, mes invités, mes souvenirs</title>
+    <title>Événements - SAMA KHÉWE</title>
     
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,511 +19,218 @@
     <!-- Custom CSS -->
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="assets/css/responsive.css">
+    
+    <style>
+        .events-hero {
+            background: linear-gradient(135deg, #102A43 0%, #174A75 50%, #15966A 100%);
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+        }
+        
+        .events-hero h1 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .event-card-public {
+            border: none;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%;
+        }
+        
+        .event-card-public:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+        }
+        
+        .event-card-image {
+            height: 200px;
+            background: linear-gradient(135deg, #174A75, #15966A);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+        
+        .event-card-body {
+            padding: 1.5rem;
+        }
+        
+        .event-card-type {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: #F5F7FA;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            color: #64748B;
+            margin-bottom: 0.75rem;
+        }
+        
+        .event-card-title {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: #102A43;
+        }
+        
+        .event-card-meta {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            font-size: 0.875rem;
+            color: #64748B;
+        }
+        
+        .event-card-meta i {
+            color: #D6A84B;
+        }
+        
+        .event-card-location {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #64748B;
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+        }
+        
+        .filter-bar-public {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+        }
+        
+        .public-nav {
+            background: white;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+            padding: 1rem 0;
+        }
+        
+        .public-nav .nav-link {
+            color: #64748B;
+            font-weight: 500;
+            padding: 0.5rem 1.5rem;
+        }
+        
+        .public-nav .nav-link:hover,
+        .public-nav .nav-link.active {
+            color: #174A75;
+        }
+    </style>
 </head>
 <body>
-    <!-- === Header === -->
-    <nav class="navbar navbar-expand-lg sticky-top">
+    <!-- Public Navigation -->
+    <nav class="public-nav sticky-top">
         <div class="container">
-            <a class="navbar-brand" href="index.html">
-                SAMA <span>KHÉWE</span>
-            </a>
-            
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav mx-auto">
+            <div class="d-flex align-items-center justify-content-between">
+                <a href="index.html" class="text-decoration-none">
+                    <h3 class="fw-bold mb-0" style="color: #102A43;">
+                        SAMA <span style="color: #D6A84B;">KHÉWE</span>
+                    </h3>
+                </a>
+                <ul class="nav">
                     <li class="nav-item">
-                        <a class="nav-link active" href="#accueil">Accueil</a>
+                        <a class="nav-link active" href="index.html">Événements</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="evenements-publics.html">Événements</a>
+                        <a class="nav-link" href="connexion.html">Connexion</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#fonctionnalites">Fonctionnalités</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#comment-ca-marche">Comment ça marche</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#tarifs">Tarifs</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#faq">FAQ</a>
+                        <a class="nav-link btn btn-primary text-white" href="inscription.html">S'inscrire</a>
                     </li>
                 </ul>
-                
-                <div class="d-flex gap-2">
-                    <a href="connexion.html" class="btn btn-outline">Connexion</a>
-                    <a href="inscription.html" class="btn btn-primary">Créer mon événement</a>
-                </div>
             </div>
         </div>
     </nav>
-
-    <!-- === Hero Section === -->
-    <section class="hero-section" id="accueil">
+    
+    <!-- Hero Section -->
+    <section class="events-hero">
         <div class="container">
-            <div class="row align-items-center">
-                <div class="col-lg-6 mb-5 mb-lg-0">
-                    <h1 class="hero-title">Votre événement mérite son propre espace.</h1>
-                    <p class="hero-subtitle">Créez votre invitation numérique, gérez vos invités et rassemblez vos plus beaux souvenirs au même endroit.</p>
-                    <div class="hero-buttons">
-                        <a href="inscription.html" class="btn btn-gold btn-lg me-3">
-                            <i class="bi bi-plus-circle"></i>
-                            Créer mon événement
-                        </a>
-                        <a href="#fonctionnalites" class="btn btn-outline btn-lg">
-                            <i class="bi bi-info-circle"></i>
-                            Découvrir la plateforme
-                        </a>
-                    </div>
-                </div>
-                <div class="col-lg-6">
-                    <div class="hero-visual position-relative">
-                        <div class="row g-3">
-                            <div class="col-6">
-                                <div class="card border-0 shadow-lg">
-                                    <div class="card-body text-center p-4">
-                                        <i class="bi bi-phone display-4 text-primary mb-3"></i>
-                                        <h6 class="fw-bold">Invitation numérique</h6>
-                                        <p class="small text-muted mb-0">Sur smartphone</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-6">
-                                <div class="card border-0 shadow-lg mt-4">
-                                    <div class="card-body text-center p-4">
-                                        <i class="bi bi-images display-4 text-success mb-3"></i>
-                                        <h6 class="fw-bold">Galerie photo</h6>
-                                        <p class="small text-muted mb-0">Partagez vos souvenirs</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-12">
-                                <div class="card border-0 shadow-lg">
-                                    <div class="card-body text-center p-4">
-                                        <i class="bi bi-calendar-event display-4 text-warning mb-3"></i>
-                                        <h6 class="fw-bold">Espace événement</h6>
-                                        <p class="small text-muted mb-0">Toutes les infos au même endroit</p>
-                                    </div>
-                                </div>
-                            </div>
+            <i class="bi bi-calendar-event display-1 mb-3"></i>
+            <h1>Découvrez les événements</h1>
+            <p class="lead opacity-75">Explorez les événements publics créés sur SAMA KHÉWE</p>
+        </div>
+    </section>
+    
+    <!-- Filter Bar -->
+    <section class="py-4">
+        <div class="container">
+            <div class="filter-bar-public">
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <div class="input-group">
+                            <span class="input-group-text bg-white">
+                                <i class="bi bi-search text-muted"></i>
+                            </span>
+                            <input type="text" class="form-control" id="searchEvents" placeholder="Rechercher un événement...">
                         </div>
+                    </div>
+                    <div class="col-md-3">
+                        <select class="form-select" id="typeFilter">
+                            <option value="all">Tous les types</option>
+                            <option value="mariage">Mariage</option>
+                            <option value="anniversaire">Anniversaire</option>
+                            <option value="bapteme">Baptême</option>
+                            <option value="conference">Conférence</option>
+                            <option value="seminaire">Séminaire</option>
+                            <option value="soiree">Soirée</option>
+                            <option value="autre">Autre</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <select class="form-select" id="cityFilter">
+                            <option value="all">Toutes les villes</option>
+                            <option value="Dakar">Dakar</option>
+                            <option value="Thiès">Thiès</option>
+                            <option value="Saint-Louis">Saint-Louis</option>
+                            <option value="Ziguinchor">Ziguinchor</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <select class="form-select" id="dateFilter">
+                            <option value="all">Toutes les dates</option>
+                            <option value="upcoming">À venir</option>
+                            <option value="past">Passés</option>
+                        </select>
                     </div>
                 </div>
             </div>
         </div>
     </section>
-
-    <!-- === Comment ça marche === -->
-    <section class="py-5" id="comment-ca-marche">
+    
+    <!-- Events Grid -->
+    <section class="pb-5">
         <div class="container">
-            <div class="text-center mb-5">
-                <h2 class="fw-bold">Comment ça marche ?</h2>
-                <p class="text-muted">Trois étapes simples pour un événement réussi</p>
+            <div class="row g-4" id="eventsGrid">
+                <!-- Events will be loaded here -->
             </div>
             
-            <div class="row g-4">
-                <div class="col-md-4">
-                    <div class="card h-100 border-0 shadow-sm">
-                        <div class="card-body text-center p-4">
-                            <div class="feature-icon mb-3">
-                                <i class="bi bi-calendar-plus"></i>
-                            </div>
-                            <h5 class="feature-title">Avant</h5>
-                            <p class="feature-text">Créez votre espace événementiel et invitez vos proches avec une invitation numérique personnalisée.</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="card h-100 border-0 shadow-sm">
-                        <div class="card-body text-center p-4">
-                            <div class="feature-icon mb-3">
-                                <i class="bi bi-camera"></i>
-                            </div>
-                            <h5 class="feature-title">Pendant</h5>
-                            <p class="feature-text">Partagez et rassemblez les photos de votre événement grâce à votre photographe dédié.</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="card h-100 border-0 shadow-sm">
-                        <div class="card-body text-center p-4">
-                            <div class="feature-icon mb-3">
-                                <i class="bi bi-heart"></i>
-                            </div>
-                            <h5 class="feature-title">Après</h5>
-                            <p class="feature-text">Retrouvez vos plus beaux souvenirs dans un album numérique personnalisé à partager.</p>
-                        </div>
-                    </div>
-                </div>
+            <!-- Empty State -->
+            <div class="text-center py-5 d-none" id="emptyState">
+                <i class="bi bi-calendar-x display-1 text-muted mb-3"></i>
+                <h5 class="text-muted">Aucun événement trouvé</h5>
+                <p class="text-muted">Essayez de modifier vos critères de recherche</p>
             </div>
         </div>
     </section>
-
-    <!-- === Fonctionnalités === -->
-    <section class="py-5 bg-light" id="fonctionnalites">
-        <div class="container">
-            <div class="text-center mb-5">
-                <h2 class="fw-bold">Nos fonctionnalités</h2>
-                <p class="text-muted">Tout ce dont vous avez besoin pour votre événement</p>
-            </div>
-            
-            <div class="row g-4 features-grid">
-                <div class="col-lg-3 col-md-6">
-                    <div class="feature-card">
-                        <div class="feature-icon">
-                            <i class="bi bi-window"></i>
-                        </div>
-                        <h5 class="feature-title">Vitrine événementielle</h5>
-                        <p class="feature-text">Une page personnalisée pour votre événement avec toutes les informations importantes.</p>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-6">
-                    <div class="feature-card">
-                        <div class="feature-icon">
-                            <i class="bi bi-envelope"></i>
-                        </div>
-                        <h5 class="feature-title">Invitations numériques</h5>
-                        <p class="feature-text">Envoyez des invitations élégantes par e-mail ou WhatsApp à tous vos invités.</p>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-6">
-                    <div class="feature-card">
-                        <div class="feature-icon">
-                            <i class="bi bi-check-circle"></i>
-                        </div>
-                        <h5 class="feature-title">Confirmation de présence</h5>
-                        <p class="feature-text">Simplifiez la gestion des RSVP avec un système de réponse en ligne.</p>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-6">
-                    <div class="feature-card">
-                        <div class="feature-icon">
-                            <i class="bi bi-qr-code"></i>
-                        </div>
-                        <h5 class="feature-title">QR code personnalisé</h5>
-                        <p class="feature-text">Générez un QR code unique pour un accès rapide à votre page événement.</p>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-6">
-                    <div class="feature-card">
-                        <div class="feature-icon">
-                            <i class="bi bi-people"></i>
-                        </div>
-                        <h5 class="feature-title">Gestion des réservations</h5>
-                        <p class="feature-text">Suivez les confirmations et gérez la liste des invités en temps réel.</p>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-6">
-                    <div class="feature-card">
-                        <div class="feature-icon">
-                            <i class="bi bi-camera-fill"></i>
-                        </div>
-                        <h5 class="feature-title">Espace photographe</h5>
-                        <p class="feature-text">Un accès dédié pour que votre photographe dépose les photos de l'événement.</p>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-6">
-                    <div class="feature-card">
-                        <div class="feature-icon">
-                            <i class="bi bi-image"></i>
-                        </div>
-                        <h5 class="feature-title">Galerie de photos</h5>
-                        <p class="feature-text">Une galerie interactive pour visualiser et partager tous les moments.</p>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-6">
-                    <div class="feature-card">
-                        <div class="feature-icon">
-                            <i class="bi bi-book"></i>
-                        </div>
-                        <h5 class="feature-title">Album numérique</h5>
-                        <p class="feature-text">Créez un album souvenir de 30 photos à télécharger et partager.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- === Tarifs === -->
-    <section class="py-5" id="tarifs">
-        <div class="container">
-            <div class="text-center mb-5">
-                <h2 class="fw-bold">Nos tarifs</h2>
-                <p class="text-muted">Des services indépendants et progressifs</p>
-            </div>
-            
-            <div class="row g-4 justify-content-center pricing-grid">
-                <!-- Offre 1 -->
-                <div class="col-lg-4 col-md-6">
-                    <div class="pricing-card">
-                        <div class="pricing-icon mb-3">
-                            <i class="bi bi-calendar-event display-4 text-primary"></i>
-                        </div>
-                        <h4 class="fw-bold">Espace événementiel</h4>
-                        <div class="pricing-price">10 000 <span class="fs-6">FCFA</span></div>
-                        <ul class="pricing-features">
-                            <li><i class="bi bi-check-circle-fill text-success"></i> Création de la page</li>
-                            <li><i class="bi bi-check-circle-fill text-success"></i> Informations pratiques</li>
-                            <li><i class="bi bi-check-circle-fill text-success"></i> Invitation numérique</li>
-                            <li><i class="bi bi-check-circle-fill text-success"></i> Lien unique</li>
-                            <li><i class="bi bi-check-circle-fill text-success"></i> QR code</li>
-                            <li><i class="bi bi-check-circle-fill text-success"></i> Compte à rebours</li>
-                            <li><i class="bi bi-check-circle-fill text-success"></i> Confirmation de présence</li>
-                        </ul>
-                        <a href="inscription.html" class="btn btn-primary w-100">Choisir cette offre</a>
-                    </div>
-                </div>
-                
-                <!-- Offre 2 -->
-                <div class="col-lg-4 col-md-6">
-                    <div class="pricing-card featured">
-                        <div class="pricing-icon mb-3">
-                            <i class="bi bi-camera display-4 text-warning"></i>
-                        </div>
-                        <h4 class="fw-bold">Photos de shooting</h4>
-                        <div class="pricing-price">100 <span class="fs-6">FCFA / photo</span></div>
-                        <ul class="pricing-features">
-                            <li><i class="bi bi-check-circle-fill text-success"></i> Ajout facultatif de photos</li>
-                            <li><i class="bi bi-check-circle-fill text-success"></i> Sélection à l'unité</li>
-                            <li><i class="bi bi-check-circle-fill text-success"></i> Paiement selon le nombre</li>
-                            <li><i class="bi bi-check-circle-fill text-success"></i> Haute qualité</li>
-                            <li><i class="bi bi-check-circle-fill text-success"></i> Téléchargement illimité</li>
-                        </ul>
-                        <a href="inscription.html" class="btn btn-gold w-100">Choisir cette offre</a>
-                    </div>
-                </div>
-                
-                <!-- Offre 3 -->
-                <div class="col-lg-4 col-md-6">
-                    <div class="pricing-card">
-                        <div class="pricing-icon mb-3">
-                            <i class="bi bi-book display-4 text-success"></i>
-                        </div>
-                        <h4 class="fw-bold">Album numérique</h4>
-                        <div class="pricing-price">5 000 <span class="fs-6">FCFA</span></div>
-                        <ul class="pricing-features">
-                            <li><i class="bi bi-check-circle-fill text-success"></i> Forfait de 30 photos</li>
-                            <li><i class="bi bi-check-circle-fill text-success"></i> Galerie numérique</li>
-                            <li><i class="bi bi-check-circle-fill text-success"></i> Partage des souvenirs</li>
-                            <li><i class="bi bi-check-circle-fill text-success"></i> Téléchargement selon autorisation</li>
-                            <li><i class="bi bi-check-circle-fill text-success"></i> Couverture personnalisée</li>
-                        </ul>
-                        <a href="inscription.html" class="btn btn-primary w-100">Choisir cette offre</a>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="text-center mt-4">
-                <p class="text-muted">
-                    <i class="bi bi-info-circle"></i>
-                    Les services peuvent être achetés indépendamment et progressivement selon vos besoins.
-                </p>
-            </div>
-        </div>
-    </section>
-
-    <!-- === FAQ === -->
-    <section class="py-5 bg-light" id="faq">
-        <div class="container">
-            <div class="text-center mb-5">
-                <h2 class="fw-bold">Questions fréquentes</h2>
-                <p class="text-muted">Tout ce que vous devez savoir sur SAMA KHÉWE</p>
-            </div>
-            
-            <div class="row justify-content-center">
-                <div class="col-lg-8">
-                    <div class="accordion" id="faqAccordion">
-                        <div class="accordion-item mb-3">
-                            <h2 class="accordion-header">
-                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
-                                    Comment créer mon événement ?
-                                </button>
-                            </h2>
-                            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
-                                <div class="accordion-body">
-                                    Créez un compte gratuit, puis cliquez sur "Créer un événement" dans votre tableau de bord. Suivez les étapes pour renseigner les informations de votre événement, personnaliser votre page et procéder au paiement.
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="accordion-item mb-3">
-                            <h2 class="accordion-header">
-                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
-                                    Puis-je modifier mon événement après publication ?
-                                </button>
-                            </h2>
-                            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-                                <div class="accordion-body">
-                                    Oui, vous pouvez modifier les informations de votre événement à tout moment depuis votre tableau de bord. Les modifications sont mises à jour en temps réel sur votre page publique.
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="accordion-item mb-3">
-                            <h2 class="accordion-header">
-                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
-                                    Comment inviter mes proches ?
-                                </button>
-                            </h2>
-                            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-                                <div class="accordion-body">
-                                    Une fois votre événement créé, vous obtenez un lien unique et un QR code. Partagez-les par e-mail, WhatsApp ou tout autre moyen de communication. Vos invités pourront accéder à la page et confirmer leur présence.
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="accordion-item mb-3">
-                            <h2 class="accordion-header">
-                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
-                                    Comment ajouter des photos ?
-                                </button>
-                            </h2>
-                            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-                                <div class="accordion-body">
-                                    Vous pouvez inviter un photographe qui aura accès à un espace dédié pour déposer les photos. Les photos seront ensuite disponibles dans votre galerie après validation.
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="accordion-item mb-3">
-                            <h2 class="accordion-header">
-                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">
-                                    Puis-je utiliser la plateforme sans acheter l'album ?
-                                </button>
-                            </h2>
-                            <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-                                <div class="accordion-body">
-                                    Absolument ! Chaque service est indépendant. Vous pouvez acheter uniquement l'espace événementiel, ajouter des photos de shooting, ou commander un album selon vos besoins.
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="accordion-item mb-3">
-                            <h2 class="accordion-header">
-                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq6">
-                                    Comment fonctionne le paiement ?
-                                </button>
-                            </h2>
-                            <div id="faq6" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-                                <div class="accordion-body">
-                                    Nous acceptons plusieurs moyens de paiement sécurisés : Wave, Orange Money et autres solutions mobiles. Le paiement est simple et rapide, et vous recevez une confirmation immédiate.
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- === CTA Section === -->
-    <section class="py-5 bg-bleu-nuit text-white">
+    
+    <!-- Footer -->
+    <footer class="footer py-4">
         <div class="container text-center">
-            <h2 class="fw-bold mb-3">Prêt à créer votre événement ?</h2>
-            <p class="mb-4 opacity-75">Rejoignez des milliers d'utilisateurs qui font confiance à SAMA KHÉWE</p>
-            <a href="inscription.html" class="btn btn-gold btn-lg">
-                <i class="bi bi-plus-circle"></i>
-                Commencer maintenant
-            </a>
-        </div>
-    </section>
-
-    <!-- === Footer === -->
-    <footer class="footer">
-        <div class="container">
-            <div class="row g-4">
-                <div class="col-lg-4">
-                    <div class="footer-brand">
-                        SAMA <span>KHÉWE</span>
-                    </div>
-                    <p class="text-white-50 mb-4">
-                        Plateforme numérique de création d'espaces événementiels, de gestion des invitations, de réservations et de partage de souvenirs.
-                    </p>
-                    <p class="text-white-50 small mb-0">
-                        <i class="bi bi-building"></i> Porté par GO'UP
-                    </p>
-                </div>
-                
-                <div class="col-lg-2 col-md-4">
-                    <h6 class="text-white mb-3">Navigation</h6>
-                    <ul class="list-unstyled">
-                        <li class="mb-2">
-                            <a href="index.html" class="footer-link">Accueil</a>
-                        </li>
-                        <li class="mb-2">
-                            <a href="#fonctionnalites" class="footer-link">Fonctionnalités</a>
-                        </li>
-                        <li class="mb-2">
-                            <a href="#tarifs" class="footer-link">Tarifs</a>
-                        </li>
-                        <li class="mb-2">
-                            <a href="#faq" class="footer-link">FAQ</a>
-                        </li>
-                    </ul>
-                </div>
-                
-                <div class="col-lg-2 col-md-4">
-                    <h6 class="text-white mb-3">Légal</h6>
-                    <ul class="list-unstyled">
-                        <li class="mb-2">
-                            <a href="#" class="footer-link">Conditions d'utilisation</a>
-                        </li>
-                        <li class="mb-2">
-                            <a href="#" class="footer-link">Politique de confidentialité</a>
-                        </li>
-                        <li class="mb-2">
-                            <a href="#" class="footer-link">Mentions légales</a>
-                        </li>
-                    </ul>
-                </div>
-                
-                <div class="col-lg-4 col-md-4">
-                    <h6 class="text-white mb-3">Contact</h6>
-                    <ul class="list-unstyled text-white-50">
-                        <li class="mb-2">
-                            <i class="bi bi-envelope me-2"></i>
-                            contact@sama-khew.com
-                        </li>
-                        <li class="mb-2">
-                            <i class="bi bi-telephone me-2"></i>
-                            +221 77 000 00 00
-                        </li>
-                        <li class="mb-2">
-                            <i class="bi bi-geo-alt me-2"></i>
-                            Dakar, Sénégal
-                        </li>
-                    </ul>
-                    <div class="mt-3">
-                        <a href="#" class="footer-link me-3">
-                            <i class="bi bi-facebook fs-5"></i>
-                        </a>
-                        <a href="#" class="footer-link me-3">
-                            <i class="bi bi-instagram fs-5"></i>
-                        </a>
-                        <a href="#" class="footer-link me-3">
-                            <i class="bi bi-twitter-x fs-5"></i>
-                        </a>
-                        <a href="#" class="footer-link">
-                            <i class="bi bi-linkedin fs-5"></i>
-                        </a>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="footer-bottom">
-                <div class="row align-items-center">
-                    <div class="col-md-6">
-                        <p class="mb-0">&copy; 2025 SAMA KHÉWE. Tous droits réservés.</p>
-                    </div>
-                    <div class="col-md-6 text-md-end">
-                        <p class="mb-0">Fait avec <i class="bi bi-heart-fill text-danger"></i> par GO'UP</p>
-                    </div>
-                </div>
-            </div>
+            <p class="mb-2">
+                <strong style="color: #D6A84B;">SAMA KHÉWE</strong> - Mon événement, mes invités, mes souvenirs
+            </p>
+            <p class="small text-muted mb-0">Porté par GO'UP</p>
         </div>
     </footer>
 
@@ -534,11 +240,181 @@
     <!-- Bootstrap 5 JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     
-    <!-- Chart.js -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
-    
     <!-- Custom JS -->
     <script src="assets/js/dataService.js"></script>
     <script src="assets/js/app.js"></script>
+    
+    <script>
+        // Demo public events
+        const publicEvents = [
+            {
+                id: 1,
+                name: 'Mariage de Amadou & Fatou',
+                type: 'mariage',
+                date: '2025-06-15',
+                time: '14:00',
+                city: 'Dakar',
+                location: 'Salle des Fêtes',
+                description: 'Célébration de notre union avec nos proches.',
+                organizer: 'Amadou Diop'
+            },
+            {
+                id: 2,
+                name: 'Anniversaire de Awa',
+                type: 'anniversaire',
+                date: '2025-07-20',
+                time: '19:00',
+                city: 'Dakar',
+                location: 'Restaurant Le Phare',
+                description: '30 ans à célébrer entre amis.',
+                organizer: 'Awa Diagne'
+            },
+            {
+                id: 3,
+                name: 'Baptême de Baby',
+                type: 'bapteme',
+                date: '2025-08-10',
+                time: '10:00',
+                city: 'Thiès',
+                location: 'Église Sainte Thérèse',
+                description: 'Baptême de notre petit prince.',
+                organizer: 'Moussa Ba'
+            },
+            {
+                id: 4,
+                name: 'Conférence Tech 2025',
+                type: 'conference',
+                date: '2025-09-15',
+                time: '09:00',
+                city: 'Dakar',
+                location: 'Centre de Conférences',
+                description: 'Conférence sur les nouvelles technologies.',
+                organizer: 'Tech Senegal'
+            },
+            {
+                id: 5,
+                name: 'Soirée de fin d\'année',
+                type: 'soiree',
+                date: '2025-12-31',
+                time: '22:00',
+                city: 'Dakar',
+                location: 'Hôtel Terrou-Bi',
+                description: 'Réveillon festif pour accueillir la nouvelle année.',
+                organizer: 'Company Events'
+            },
+            {
+                id: 6,
+                name: 'Séminaire Leadership',
+                type: 'seminaire',
+                date: '2025-10-05',
+                time: '08:30',
+                city: 'Saint-Louis',
+                location: 'Hôtel de la Poste',
+                description: 'Formation sur le leadership et management.',
+                organizer: 'Leadership Academy'
+            }
+        ];
+        
+        // Load events
+        function loadPublicEvents() {
+            const container = document.getElementById('eventsGrid');
+            const emptyState = document.getElementById('emptyState');
+            
+            let filteredEvents = [...publicEvents];
+            
+            // Apply filters
+            const typeFilter = document.getElementById('typeFilter').value;
+            const cityFilter = document.getElementById('cityFilter').value;
+            const dateFilter = document.getElementById('dateFilter').value;
+            const searchTerm = document.getElementById('searchEvents').value.toLowerCase();
+            
+            if (typeFilter !== 'all') {
+                filteredEvents = filteredEvents.filter(e => e.type === typeFilter);
+            }
+            
+            if (cityFilter !== 'all') {
+                filteredEvents = filteredEvents.filter(e => e.city === cityFilter);
+            }
+            
+            if (dateFilter === 'upcoming') {
+                filteredEvents = filteredEvents.filter(e => new Date(e.date) >= new Date());
+            } else if (dateFilter === 'past') {
+                filteredEvents = filteredEvents.filter(e => new Date(e.date) < new Date());
+            }
+            
+            if (searchTerm) {
+                filteredEvents = filteredEvents.filter(e => 
+                    e.name.toLowerCase().includes(searchTerm) ||
+                    e.type.toLowerCase().includes(searchTerm) ||
+                    e.city.toLowerCase().includes(searchTerm)
+                );
+            }
+            
+            if (filteredEvents.length === 0) {
+                container.innerHTML = '';
+                emptyState.classList.remove('d-none');
+                return;
+            }
+            
+            emptyState.classList.add('d-none');
+            
+            let html = '';
+            filteredEvents.forEach(event => {
+                const typeLabels = {
+                    mariage: 'Mariage',
+                    anniversaire: 'Anniversaire',
+                    bapteme: 'Baptême',
+                    conference: 'Conférence',
+                    seminaire: 'Séminaire',
+                    soiree: 'Soirée',
+                    autre: 'Autre'
+                };
+                
+                html += `
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card event-card-public">
+                            <div class="event-card-image">
+                                <i class="bi bi-calendar-event"></i>
+                            </div>
+                            <div class="event-card-body">
+                                <span class="event-card-type">${typeLabels[event.type] || event.type}</span>
+                                <h5 class="event-card-title">${event.name}</h5>
+                                <div class="event-card-meta">
+                                    <span><i class="bi bi-calendar"></i> ${formatDate(event.date, 'short')}</span>
+                                    <span><i class="bi bi-clock"></i> ${event.time}</span>
+                                </div>
+                                <div class="event-card-location">
+                                    <i class="bi bi-geo-alt"></i>
+                                    ${event.city} - ${event.location}
+                                </div>
+                                <p class="text-muted small mb-3">${event.description}</p>
+                                <div class="d-flex gap-2">
+                                    <a href="#" class="btn btn-primary flex-grow-1">
+                                        <i class="bi bi-eye"></i> Voir
+                                    </a>
+                                    <a href="https://wa.me/?text=Invitation" target="_blank" class="btn btn-success">
+                                        <i class="bi bi-whatsapp"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            loadPublicEvents();
+            
+            // Add event listeners for filters
+            document.getElementById('typeFilter').addEventListener('change', loadPublicEvents);
+            document.getElementById('cityFilter').addEventListener('change', loadPublicEvents);
+            document.getElementById('dateFilter').addEventListener('change', loadPublicEvents);
+            document.getElementById('searchEvents').addEventListener('input', debounce(loadPublicEvents, 300));
+        });
+    </script>
 </body>
 </html>
