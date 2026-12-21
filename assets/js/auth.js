@@ -90,20 +90,14 @@ function handleRegister(e) {
     const firstName = form.querySelector('#firstName').value.trim();
     const lastName = form.querySelector('#lastName').value.trim();
     const phone = form.querySelector('#phone').value.trim();
-    const email = form.querySelector('#email').value.trim();
     const password = form.querySelector('#password').value;
     const confirmPassword = form.querySelector('#confirmPassword').value;
     const termsAccepted = form.querySelector('#termsAccepted')?.checked || false;
     const submitBtn = form.querySelector('button[type="submit"]');
     
     // Validation
-    if (!firstName || !lastName || !phone || !email || !password || !confirmPassword) {
+    if (!firstName || !lastName || !phone || !password || !confirmPassword) {
         showToast('Veuillez remplir tous les champs', 'warning');
-        return;
-    }
-    
-    if (!validateEmail(email)) {
-        showToast('Adresse e-mail invalide', 'warning');
         return;
     }
     
@@ -135,7 +129,7 @@ function handleRegister(e) {
             firstName,
             lastName,
             phone,
-            email,
+            email: phone, // Use phone as email for simplicity
             password,
             role: 'organizer'
         };
