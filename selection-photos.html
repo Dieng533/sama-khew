@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sélection de photos - SAMA KHÉWE</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+    
+    <style>
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+        
+        .photo-item {
+            position: relative;
+            aspect-ratio: 1;
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .photo-item:hover {
+            transform: scale(1.02);
+        }
+        
+        .photo-item.selected {
+            border-color: #15966A;
+            box-shadow: 0 0 0 4px rgba(21, 150, 106, 0.2);
+        }
+        
+        .photo-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .photo-checkbox {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 28px;
+            height: 28px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 10;
+        }
+        
+        .photo-checkbox i {
+            color: #15966A;
+            font-size: 1.2rem;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+        
+        .photo-item.selected .photo-checkbox i {
+            opacity: 1;
+        }
+        
+        .photo-preview-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .photo-item:hover .photo-preview-overlay {
+            opacity: 1;
+        }
+        
+        .photo-preview-overlay i {
+            color: white;
+            font-size: 2rem;
+        }
+        
+        .sticky-summary {
+            position: sticky;
+            bottom: 0;
+            background: white;
+            border-top: 1px solid #e0e0e0;
+            padding: 1.5rem;
+            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.1);
+            z-index: 100;
+        }
+        
+        .cost-display {
+            background: linear-gradient(135deg, #102A43, #174A75);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+        }
+        
+        .cost-display .amount {
+            font-size: 2.5rem;
+            font-weight: 700;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .cost-display .per-photo {
+            font-size: 0.875rem;
+            opacity: 0.8;
+        }
+        
+        .preview-modal .modal-body {
+            padding: 0;
+        }
+        
+        .preview-modal img {
+            max-height: 70vh;
+            object-fit: contain;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h4 class="fw-bold">SAMA <span style="color: #D6A84B;">KHÉWE</span></h4>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <a href="evenements.html" class="sidebar-link">
+                <i class="bi bi-grid"></i>
+                <span>Tableau de bord</span>
+            </a>
+            <a href="creer-evenement.html" class="sidebar-link">
+                <i class="bi bi-plus-circle"></i>
+                <span>Créer un événement</span>
+            </a>
+            <a href="invitations.html" class="sidebar-link">
+                <i class="bi bi-envelope"></i>
+                <span>Invitations</span>
+            </a>
+            <a href="reservations.html" class="sidebar-link">
+                <i class="bi bi-people"></i>
+                <span>Réservations</span>
+            </a>
+            <a href="photographes.html" class="sidebar-link">
+                <i class="bi bi-camera"></i>
+                <span>Photographes</span>
+            </a>
+            <a href="galerie.html" class="sidebar-link">
+                <i class="bi bi-images"></i>
+                <span>Galerie</span>
+            </a>
+            <a href="albums.html" class="sidebar-link">
+                <i class="bi bi-book"></i>
+                <span>Albums</span>
+            </a>
+            <a href="selection-photos.html" class="sidebar-link active">
+                <i class="bi bi-check2-square"></i>
+                <span>Photos de shooting</span>
+            </a>
+            <a href="commandes.html" class="sidebar-link">
+                <i class="bi bi-receipt"></i>
+                <span>Commandes</span>
+            </a>
+            <a href="paiements.html" class="sidebar-link">
+                <i class="bi bi-credit-card"></i>
+                <span>Paiements</span>
+            </a>
+        </nav>
+        
+        <div class="sidebar-footer">
+            <a href="index.html" class="sidebar-link">
+                <i class="bi bi-box-arrow-right"></i>
+                <span>Déconnexion</span>
+            </a>
+        </div>
+    </aside>
+    
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="d-flex align-items-center justify-content-between">
+                <div>
+                    <h2 class="fw-bold mb-1">Sélection de photos de shooting</h2>
+                    <p class="text-muted mb-0">Sélectionnez les photos que vous souhaitez acheter (100 FCFA/photo)</p>
+                </div>
+                <div class="d-flex gap-2">
+                    <button class="btn btn-outline" onclick="window.location.href='galerie.html'">
+                        <i class="bi bi-arrow-left"></i>
+                        Retour à la galerie
+                    </button>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Event Info -->
+        <div class="card mb-4">
+            <div class="card-body">
+                <div class="row align-items-center">
+                    <div class="col-md-8">
+                        <h5 class="fw-bold mb-1">Mariage de Amadou & Fatou</h5>
+                        <p class="text-muted mb-0">
+                            <i class="bi bi-calendar"></i> 15 Juin 2025 &nbsp;|&nbsp;
+                            <i class="bi bi-geo-alt"></i> Dakar
+                        </p>
+                    </div>
+                    <div class="col-md-4 text-md-end">
+                        <span class="badge bg-success">Photos disponibles</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Instructions -->
+        <div class="alert alert-info mb-4">
+            <i class="bi bi-info-circle me-2"></i>
+            <strong>Comment ça marche :</strong> Cliquez sur les photos pour les sélectionner. Le coût sera calculé automatiquement (100 FCFA par photo sélectionnée).
+        </div>
+        
+        <!-- Photo Grid -->
+        <div class="photo-grid mb-4" id="photoGrid">
+            <!-- Photos will be loaded here -->
+        </div>
+        
+        <!-- Sticky Summary -->
+        <div class="sticky-summary">
+            <div class="container-fluid">
+                <div class="row align-items-center">
+                    <div class="col-md-6 mb-3 mb-md-0">
+                        <div class="d-flex align-items-center gap-4">
+                            <div>
+                                <span class="text-muted small">Photos sélectionnées</span>
+                                <h3 class="fw-bold mb-0" id="selectedCount">0</h3>
+                            </div>
+                            <div>
+                                <span class="text-muted small">Total disponible</span>
+                                <h3 class="fw-bold mb-0">50</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3 mb-md-0">
+                        <div class="cost-display">
+                            <div class="amount" id="totalCost">0</div>
+                            <div class="per-photo">FCFA</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <button class="btn btn-outline-danger w-100 mb-2" onclick="clearSelection()">
+                            <i class="bi bi-x-circle"></i>
+                            Effacer la sélection
+                        </button>
+                        <button class="btn btn-primary w-100" id="payBtn" onclick="proceedToPayment()" disabled>
+                            <i class="bi bi-credit-card"></i>
+                            Payer maintenant
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Preview Modal -->
+    <div class="modal fade preview-modal" id="previewModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Aperçu de la photo</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body text-center bg-dark">
+                    <img id="previewImage" src="" alt="Preview">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" data-bs-dismiss="modal">Fermer</button>
+                    <button type="button" class="btn btn-primary" id="modalSelectBtn" onclick="toggleFromModal()">
+                        <i class="bi bi-check"></i> Sélectionner
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Toast Container -->
+    <div class="toast-container"></div>
+    
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="assets/js/dataService.js"></script>
+    <script src="assets/js/app.js"></script>
+    
+    <script>
+        // Demo photos using local images
+        const localImages = [
+            'assets/images/couple 1.jpg',
+            'assets/images/hero-img.jpg',
+            'assets/images/img1.jpg',
+            'assets/images/img2.jpg',
+            'assets/images/img3.jpg',
+            'assets/images/img4.jpg',
+            'assets/images/img5.jpg',
+            'assets/images/southing 1.jpg',
+            'assets/images/southing 2.jpg'
+        ];
+        
+        const demoPhotos = Array.from({ length: 50 }, (_, i) => ({
+            id: i + 1,
+            url: localImages[i % localImages.length],
+            name: `Photo ${i + 1}`
+        }));
+        
+        let selectedPhotos = new Set();
+        let currentPreviewId = null;
+        const PHOTO_PRICE = 100; // FCFA per photo
+        
+        // Load photos
+        function loadPhotos() {
+            const grid = document.getElementById('photoGrid');
+            let html = '';
+            
+            demoPhotos.forEach(photo => {
+                html += `
+                    <div class="photo-item" data-id="${photo.id}" onclick="togglePhoto(${photo.id})">
+                        <img src="${photo.url}" alt="${photo.name}">
+                        <div class="photo-checkbox">
+                            <i class="bi bi-check-circle-fill"></i>
+                        </div>
+                        <div class="photo-preview-overlay" onclick="event.stopPropagation(); openPreview(${photo.id})">
+                            <i class="bi bi-eye"></i>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            grid.innerHTML = html;
+        }
+        
+        // Toggle photo selection
+        function togglePhoto(id) {
+            const photoItem = document.querySelector(`.photo-item[data-id="${id}"]`);
+            
+            if (selectedPhotos.has(id)) {
+                selectedPhotos.delete(id);
+                photoItem.classList.remove('selected');
+            } else {
+                selectedPhotos.add(id);
+                photoItem.classList.add('selected');
+            }
+            
+            updateSummary();
+        }
+        
+        // Open preview modal
+        function openPreview(id) {
+            currentPreviewId = id;
+            const photo = demoPhotos.find(p => p.id === id);
+            document.getElementById('previewImage').src = photo.url;
+            
+            const modal = new bootstrap.Modal(document.getElementById('previewModal'));
+            modal.show();
+            
+            updateModalButton();
+        }
+        
+        // Toggle selection from modal
+        function toggleFromModal() {
+            if (currentPreviewId) {
+                togglePhoto(currentPreviewId);
+                updateModalButton();
+            }
+        }
+        
+        // Update modal button
+        function updateModalButton() {
+            const btn = document.getElementById('modalSelectBtn');
+            if (selectedPhotos.has(currentPreviewId)) {
+                btn.innerHTML = '<i class="bi bi-x"></i> Désélectionner';
+                btn.classList.remove('btn-primary');
+                btn.classList.add('btn-outline-danger');
+            } else {
+                btn.innerHTML = '<i class="bi bi-check"></i> Sélectionner';
+                btn.classList.remove('btn-outline-danger');
+                btn.classList.add('btn-primary');
+            }
+        }
+        
+        // Update summary
+        function updateSummary() {
+            const count = selectedPhotos.size;
+            const cost = count * PHOTO_PRICE;
+            
+            document.getElementById('selectedCount').textContent = count;
+            document.getElementById('totalCost').textContent = cost.toLocaleString('fr-FR');
+            
+            const payBtn = document.getElementById('payBtn');
+            payBtn.disabled = count === 0;
+        }
+        
+        // Clear selection
+        function clearSelection() {
+            selectedPhotos.clear();
+            document.querySelectorAll('.photo-item').forEach(item => {
+                item.classList.remove('selected');
+            });
+            updateSummary();
+            showToast('Sélection effacée', 'info');
+        }
+        
+        // Proceed to payment
+        function proceedToPayment() {
+            const count = selectedPhotos.size;
+            const cost = count * PHOTO_PRICE;
+            
+            if (count === 0) {
+                showToast('Veuillez sélectionner au moins une photo', 'error');
+                return;
+            }
+            
+            // Simulate payment process
+            showToast(`Paiement de ${cost.toLocaleString('fr-FR')} FCFA en cours...`, 'success');
+            
+            setTimeout(() => {
+                showToast('Paiement réussi ! Photos téléchargées.', 'success');
+                clearSelection();
+            }, 2000);
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            loadPhotos();
+            updateSummary();
+        });
+    </script>
+</body>
+</html>

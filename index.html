@@ -57,6 +57,16 @@
             justify-content: center;
             color: white;
             font-size: 3rem;
+            position: relative;
+        }
+        
+        .event-card-image-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, rgba(16, 42, 67, 0.3), rgba(23, 74, 117, 0.5));
         }
         
         .event-card-body {
@@ -256,7 +266,8 @@
                 city: 'Dakar',
                 location: 'Salle des Fêtes',
                 description: 'Célébration de notre union avec nos proches.',
-                organizer: 'Amadou Diop'
+                organizer: 'Amadou Diop',
+                image: 'assets/images/couple 1.jpg'
             },
             {
                 id: 2,
@@ -267,7 +278,8 @@
                 city: 'Dakar',
                 location: 'Restaurant Le Phare',
                 description: '30 ans à célébrer entre amis.',
-                organizer: 'Awa Diagne'
+                organizer: 'Awa Diagne',
+                image: 'assets/images/southing 1.jpg'
             },
             {
                 id: 3,
@@ -278,7 +290,8 @@
                 city: 'Thiès',
                 location: 'Église Sainte Thérèse',
                 description: 'Baptême de notre petit prince.',
-                organizer: 'Moussa Ba'
+                organizer: 'Moussa Ba',
+                image: 'assets/images/img1.jpg'
             },
             {
                 id: 4,
@@ -289,7 +302,8 @@
                 city: 'Dakar',
                 location: 'Centre de Conférences',
                 description: 'Conférence sur les nouvelles technologies.',
-                organizer: 'Tech Senegal'
+                organizer: 'Tech Senegal',
+                image: 'assets/images/img2.jpg'
             },
             {
                 id: 5,
@@ -300,7 +314,8 @@
                 city: 'Dakar',
                 location: 'Hôtel Terrou-Bi',
                 description: 'Réveillon festif pour accueillir la nouvelle année.',
-                organizer: 'Company Events'
+                organizer: 'Company Events',
+                image: 'assets/images/southing 2.jpg'
             },
             {
                 id: 6,
@@ -311,7 +326,8 @@
                 city: 'Saint-Louis',
                 location: 'Hôtel de la Poste',
                 description: 'Formation sur le leadership et management.',
-                organizer: 'Leadership Academy'
+                organizer: 'Leadership Academy',
+                image: 'assets/images/img3.jpg'
             }
         ];
         
@@ -373,8 +389,8 @@
                 html += `
                     <div class="col-md-6 col-lg-4">
                         <div class="card event-card-public">
-                            <div class="event-card-image">
-                                <i class="bi bi-calendar-event"></i>
+                            <div class="event-card-image" style="background-image: url('${event.image}'); background-size: cover; background-position: center;">
+                                <div class="event-card-image-overlay"></div>
                             </div>
                             <div class="event-card-body">
                                 <span class="event-card-type">${typeLabels[event.type] || event.type}</span>
