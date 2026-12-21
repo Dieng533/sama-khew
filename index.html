@@ -24,8 +24,12 @@
         .events-hero {
             background: linear-gradient(135deg, #102A43 0%, #174A75 50%, #15966A 100%);
             color: white;
-            padding: 4rem 0;
+            padding: 6rem 0 4rem;
             text-align: center;
+            position: relative;
+            min-height: 500px;
+            display: flex;
+            align-items: center;
         }
         
         .events-hero h1 {
@@ -33,6 +37,51 @@
             font-weight: 700;
             font-size: 2.5rem;
             margin-bottom: 1rem;
+        }
+        
+        #heroCarousel {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+        
+        #heroCarousel .carousel-inner,
+        #heroCarousel .carousel-item {
+            height: 100%;
+        }
+        
+        .hero-slide {
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        
+        .hero-content-overlay {
+            position: relative;
+            z-index: 1;
+            background: linear-gradient(to bottom, rgba(16, 42, 67, 0.7), rgba(23, 74, 117, 0.8), rgba(21, 150, 106, 0.7));
+            padding: 4rem 0;
+            width: 100%;
+        }
+        
+        .animate-fade-up {
+            animation: fadeUp 0.8s ease-out;
+        }
+        
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
         
         .event-card-public {
@@ -163,12 +212,47 @@
         </div>
     </nav>
     
-    <!-- Hero Section -->
-    <section class="events-hero">
-        <div class="container">
-            <i class="bi bi-calendar-event display-1 mb-3"></i>
-            <h1>Découvrez les événements</h1>
-            <p class="lead opacity-75">Explorez les événements publics créés sur SAMA KHÉWE</p>
+    <!-- Hero Section with Carousel -->
+    <section class="events-hero position-relative overflow-hidden">
+        <!-- Carousel Background -->
+        <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="5000">
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <div class="hero-slide" style="background-image: url('assets/images/couple 1.jpg');"></div>
+                </div>
+                <div class="carousel-item">
+                    <div class="hero-slide" style="background-image: url('assets/images/southing 1.jpg');"></div>
+                </div>
+                <div class="carousel-item">
+                    <div class="hero-slide" style="background-image: url('assets/images/hero-img.jpg');"></div>
+                </div>
+                <div class="carousel-item">
+                    <div class="hero-slide" style="background-image: url('assets/images/southing 2.jpg');"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Hero Content Overlay -->
+        <div class="hero-content-overlay">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-8 mx-auto text-center">
+                        <i class="bi bi-calendar-event display-1 mb-3"></i>
+                        <h1 class="animate-fade-up">Découvrez les événements</h1>
+                        <p class="lead opacity-75 animate-fade-up">Explorez les événements publics créés sur SAMA KHÉWE</p>
+                        <div class="mt-4 animate-fade-up">
+                            <a href="inscription.html" class="btn btn-gold btn-lg me-3">
+                                <i class="bi bi-plus-circle"></i>
+                                Créer mon événement
+                            </a>
+                            <a href="#eventsGrid" class="btn btn-outline-light btn-lg">
+                                <i class="bi bi-arrow-down"></i>
+                                Voir les événements
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
     
